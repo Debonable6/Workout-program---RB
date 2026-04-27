@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calisthenics App (Back Safe + Biceps Focus)</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #111; color: #fff; }
+    button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+    .card { background: #222; padding: 20px; margin: 20px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>💪 Daily Workout</h1>
+
+<div class="card">
+  <h2 id="workout">Click Start</h2>
+  <button onclick="generateWorkout()">Start Workout</button>
+</div>
+
+<div class="card">
+  <h3>Log Biceps Reps</h3>
+  <input id="reps" type="number" placeholder="Total reps">
+  <button onclick="saveProgress()">Save</button>
+  <p id="history"></p>
+</div>
+
+<script>
+let day = localStorage.getItem("day") || 0;
+
+const workouts = [
+  {
+    name: "Pull (Biceps Focus)",
+    exercises: [
+      "Chin-ups: 4 x max (slow)",
+      "Inverted rows: 3 x 10",
+      "Negative chin-ups: 3 x 5 (5 sec down)",
+      "Towel curls: 3 x 12"
+    ]
+  },
+  {
+    name: "Legs + Core (Back Safe)",
+    exercises: [
+      "Squats: 3 x 15",
+      "Step-ups: 3 x 10 each leg",
+      "Glute bridges: 3 x 15",
+      "Dead bugs: 3 x 10 each side"
+    ]
+  },
+  {
+    name: "Push",
+    exercises: [
+      "Push-ups: 4 x 12",
+      "Incline push-ups: 3 x 10",
+      "Dips: 3 x 8 (if pain-free)"
+    ]
+  }
+];
+
+function generateWorkout() {
+  let today = workouts[day % workouts.length];
+  let text = today.name + "\\n\\n" + today.exercises.join("\\n");
+  document.getElementById("workout").innerText = text;
+
+  day++;
+  localStorage.setItem("day", day);
+}
+
+function saveProgress() {
+  const reps = document.getElementById("reps").value;
+  localStorage.setItem("bicepsProgress", reps);
+  document.getElementById("history").innerText = "Last biceps reps: " + reps;
+}
+</script>
+
+</body>
+</html>
+{
+  "name": "Calisthenics App",
+  "short_name": "Workout",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#111",
+  "theme_color": "#111",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
